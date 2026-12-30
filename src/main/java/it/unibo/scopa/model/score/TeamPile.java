@@ -3,7 +3,6 @@ package it.unibo.scopa.model.score;
 import java.util.List;
 import it.unibo.scopa.model.Card;
 
-
 /**
  * Cards and scope taken by a team in a deal.
  *
