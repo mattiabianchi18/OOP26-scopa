@@ -22,9 +22,17 @@ public final class TableImpl implements Table {
 
     @Override
     public List<Capture> getValidCaptures(final Card card) {
-        return cards.stream()
+        final List<Capture> sameValue = cards.stream()
                 .filter(c -> c.value() == card.value())
                 .map(c -> new Capture(card, List.of(c)))
+                .toList();
+        if (!sameValue.isEmpty()) {
+            return sameValue;
+        }
+
+        return allGroups().stream()
+                .filter(group -> sum(group) == card.value())
+                .map(group -> new Capture(card, group))
                 .toList();
     }
 
@@ -46,6 +54,25 @@ public final class TableImpl implements Table {
         final List<Card> lastCards = List.copyOf(cards);
         cards.clear();
         return lastCards;
+    }
+
+    private List<List<Card>> allGroups() {
+        final List<List<Card>> groups = new ArrayList<>();
+        groups.add(List.of());
+        for (final Card c : cards) {
+            final List<List<Card>> newGroups = new ArrayList<>();
+            for (final List<Card> group : groups) {
+                final List<Card> bigger = new ArrayList<>(group);
+                bigger.add(c);
+                newGroups.add(bigger);
+            }
+            groups.addAll(newGroups);
+        }
+        return groups;
+    }
+
+    private int sum(final List<Card> group) {
+        return group.stream().mapToInt(Card::value).sum();
     }
 
 }
