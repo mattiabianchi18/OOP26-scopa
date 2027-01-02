@@ -1,12 +1,12 @@
 package it.unibo.scopa.model.score;
 
 /**
- * Rule that counts the scopa made in the deal
+ * Rule that counts the scopa made in the deal.
  */
-public final class ScopaRule implements ScoringRule{
+public final class ScopaRule implements ScoringRule {
 
     @Override
-    public String getName(){
+    public String getName() {
         return "Scopa";
     }
 
