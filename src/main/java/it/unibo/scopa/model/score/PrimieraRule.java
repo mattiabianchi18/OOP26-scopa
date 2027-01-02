@@ -2,6 +2,7 @@ package it.unibo.scopa.model.score;
 
 import java.util.List;
 import it.unibo.scopa.model.Card;
+import it.unibo.scopa.model.Suit;
 
 /**
  * Rule for the primiera point.
@@ -32,8 +33,26 @@ public final class PrimieraRule implements ScoringRule {
 
     private static int getPrimieraValue(final List<Card> cards) {
         int total = 0;
-        for (final Card card : cards) {
-            total += PRIMIERA_POINTS[card.value() - 1];
+        boolean missingSuit = false;
+
+        for (final Suit suit : Suit.values()) {
+            int maxSuit = 0;
+            for (final Card card : cards) {
+                if (card.suit() == suit) {
+                    final int points = PRIMIERA_POINTS[card.value() - 1];
+                    if (points > maxSuit) {
+                        maxSuit = points;
+                    }
+                }
+            }
+            if (maxSuit == 0) {
+                missingSuit = true;
+            }
+            total += maxSuit;
+        }
+
+        if (missingSuit) {
+            total = 0;
         }
         return total;
     }
